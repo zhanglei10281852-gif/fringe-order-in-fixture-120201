@@ -6,7 +6,14 @@
   "engines": {
     "node": "22.x"
   },
+  "bin": {
+    "inspect-fixture": "./inspect-tool.mjs"
+  },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "check-inputs": "node inspect-inputs.mjs",
+    "analyze": "node inspect-tool.mjs analyze",
+    "demo": "node inspect-tool.mjs demo",
+    "replay": "node inspect-tool.mjs replay"
   }
 }
