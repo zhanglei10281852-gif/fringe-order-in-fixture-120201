@@ -1,0 +1,232 @@
+{
+  "heads": {
+    "short": {
+      "period": 4,
+      "setup": 0
+    },
+    "wide": {
+      "period": 5,
+      "setup": 2
+    }
+  },
+  "fixture": {
+    "main": {
+      "mount": "a1",
+      "zero": "z1",
+      "height": [
+        0,
+        9
+      ]
+    },
+    "side": {
+      "mount": "b1",
+      "zero": "z1"
+    },
+    "indie": {
+      "mount": "i1",
+      "zero": "i0"
+    }
+  },
+  "faces": {
+    "sample": {
+      "x": [
+        0,
+        9
+      ],
+      "y": [
+        0,
+        9
+      ],
+      "step": [
+        2,
+        6
+      ]
+    },
+    "other": {
+      "x": [
+        0,
+        3
+      ],
+      "y": [
+        0,
+        3
+      ],
+      "step": [
+        0,
+        1
+      ]
+    }
+  },
+  "orders": {
+    "precise": {
+      "x": [
+        4,
+        6
+      ],
+      "y": [
+        6,
+        8
+      ],
+      "step": [
+        2,
+        3
+      ]
+    },
+    "sparse": {
+      "x": [
+        0,
+        9
+      ],
+      "step": [
+        2,
+        6
+      ]
+    }
+  },
+  "history": [
+    [
+      "load",
+      "sample",
+      "a1"
+    ],
+    [
+      "fringe",
+      "sample",
+      "x",
+      "short",
+      1,
+      "a1",
+      "z1"
+    ],
+    [
+      "fringe",
+      "sample",
+      "y",
+      "short",
+      3,
+      "a1",
+      "z1"
+    ],
+    [
+      "start",
+      "neighbor",
+      "b1",
+      "z1"
+    ],
+    [
+      "linkLost",
+      "right",
+      "z1"
+    ]
+  ],
+  "inputs": {
+    "wide": [
+      [
+        "fringe",
+        "sample",
+        "x",
+        "wide",
+        0,
+        "a1",
+        "z1"
+      ],
+      [
+        "fringe",
+        "sample",
+        "y",
+        "wide",
+        2,
+        "a1",
+        "z1"
+      ]
+    ],
+    "wrongZero": [
+      "fringe",
+      "sample",
+      "x",
+      "wide",
+      0,
+      "a1",
+      "z2"
+    ],
+    "remove": [
+      "detach",
+      "sample",
+      "a1"
+    ],
+    "other": [
+      "fringe",
+      "other",
+      "x",
+      "short",
+      2,
+      "i1",
+      "i0"
+    ],
+    "neighborFinish": [
+      "finish",
+      "neighbor",
+      "b1",
+      "z1",
+      5
+    ],
+    "neighborRestart": [
+      "start",
+      "neighbor",
+      "b1",
+      "z2",
+      10
+    ],
+    "otherComplete": [
+      [
+        "load",
+        "other",
+        "i1"
+      ],
+      [
+        "fringe",
+        "other",
+        "x",
+        "short",
+        2,
+        "i1",
+        "i0"
+      ],
+      [
+        "fringe",
+        "other",
+        "y",
+        "short",
+        2,
+        "i1",
+        "i0"
+      ]
+    ]
+  },
+  "resources": {
+    "wideWindow": [
+      3,
+      6
+    ],
+    "dependent": [
+      "b1"
+    ],
+    "independent": [
+      "i1"
+    ]
+  },
+  "sources": {
+    "z1": {
+      "valid": [
+        0,
+        9
+      ]
+    },
+    "z2": {
+      "valid": [
+        10,
+        20
+      ]
+    }
+  }
+}
